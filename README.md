@@ -2,12 +2,7 @@
 
 Companion analysis repository for the **scFM** (single-cell Fine Mapping) method
 paper. This repo hosts the simulation and real-data pipelines used to evaluate
-scFM against per-cell-type SuSiE, CAFEH, and mvSuSiE.
-
-This repository is a clean rebuild — all analyses are being **rerun** under a
-revised scFM configuration that calls `finemap(..., check_null_threshold = 0)`.
-See `docs/MASTER.md` for context, the rerun dashboard, and links to per-analysis
-design docs.
+scFM against per-cell-type SuSiE, CAFEH, mvSuSiE, and CASE.
 
 ## Repo map
 
