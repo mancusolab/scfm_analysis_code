@@ -1,0 +1,42 @@
+# This tree holds ~24 GB of data (real_data/ 14G, sim/ 9.6G, results/ 368M).
+# Strategy: ignore everything, then whitelist source and docs only.
+
+*
+!*/
+!.gitignore
+
+# Source
+!*.sh
+!*.sbatch
+!*.R
+!*.r
+!*.Rmd
+!*.py
+
+# Docs and notes
+!*.md
+
+# Safety net: never track data, logs, or job output even if whitelisted above
+*.tsv
+*.csv
+*.out
+*.err
+*.log
+*.gz
+*.rds
+*.bw
+*.bed
+*.vcf
+*.h5ad
+*.npy
+*.npz
+*.pkl
+*.xlsx
+*.pdf
+*.pyc
+__pycache__/
+.Rproj.user/
+.Rhistory
+
+# Private: advisor meeting notes stay local
+docs/meetings/
