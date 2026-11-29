@@ -13,11 +13,3 @@ real_data/               OneK1K real-data pipeline
 figures/                 Final, human-verified figures only
 results/                 Aggregated TSVs per analysis
 ```
-
-## Quick start
-
-1. Read `docs/MASTER.md`, which indexes every sub-pipeline.
-2. Pick a sub-doc (`docs/sim_*.md`, `docs/real_data.md`) for the analysis you
-   want to rerun.
-3. Each sub-doc lists its scripts, SLURM submission commands, aggregation
-   steps, and current rerun status.
