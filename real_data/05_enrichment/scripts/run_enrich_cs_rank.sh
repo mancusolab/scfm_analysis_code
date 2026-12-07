@@ -6,7 +6,7 @@
 #SBATCH --mem=8G
 #SBATCH --job-name=enrich_cs_rank
 #SBATCH --output=/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data/05_enrichment/logs/enrich_cs_rank.%j.out
-# Credible-set enrichment by credible-set rank (advisor 2026-10-06). UNIVERSE overridable;
+# Credible-set enrichment by credible-set rank (2026-10-06). UNIVERSE overridable;
 # default the 2,560 eGenes shared by scFM / mvSuSiE / SuSiE.
 set -uo pipefail
 RD=/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data

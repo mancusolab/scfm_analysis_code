@@ -49,7 +49,7 @@ x_label    <- "Number of causal cell types"
 
 # Metric strip labels in display order (row-wise across the 2 x 3 facet grid).
 # Bottom row: cell type power is the 5th strip and cell type FDR the 6th
-# (advisor, 2026-10-18; MASTER section 9.1) -- same 5th strip as Figure 2.
+# (2026-10-18; MASTER section 9.1) -- same 5th strip as Figure 2.
 metric_levels <- c("PIP", "CS size", "CS coverage",
                    "CS FDR", "cell type power",
                    "cell type FDR")

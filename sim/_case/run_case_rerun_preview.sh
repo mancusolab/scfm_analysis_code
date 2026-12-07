@@ -6,8 +6,6 @@
 #SBATCH --array=1-200
 #SBATCH --partition=main
 #SBATCH --output=/scratch1/%u/case_diagnostic_logs/preview-%x-%A_%a.out
-#SBATCH --mail-type=END,FAIL
-#SBATCH --mail-user=crui@usc.edu
 
 # CASE rerun PREVIEW for Figures 2 and 3 (docs/sim_case_rerun.md). One gene per
 # array task, looping every parameter line of the sweep. Two variables select

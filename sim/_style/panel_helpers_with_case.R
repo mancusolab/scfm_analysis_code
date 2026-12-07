@@ -129,7 +129,7 @@ plot_calibration_panel_case <- function(output_dir, sweep_tag, x_var, x_label,
     mutate(method = factor(method, levels = case_levels),
            xcol = x_transform(xraw))
   .panel_case(.summarise_case(comb, "xcol", "value"),
-              y_label = "CS coverage", x_label = x_label, y_lim = c(0, 1))  # Figure 2/3 vocabulary (advisor feedback 2026-11-03)
+              y_label = "CS coverage", x_label = x_label, y_lim = c(0, 1))  # Figure 2/3 vocabulary (2026-11-03)
 }
 
 # fdr_per_signal: TRUE scores SuSiE and CASE credible-set FDR per SIGNAL
@@ -157,12 +157,12 @@ plot_fdp_panel_case <- function(output_dir, sweep_tag, x_var, x_label,
     mutate(method = factor(method, levels = case_levels),
            xcol = x_transform(xraw))
   .panel_case(.summarise_case(comb, "xcol", "value"),
-              y_label = "CS FDR", x_label = x_label, y_lim = c(0, 1),  # Figure 2/3 vocabulary (advisor feedback 2026-11-03)
+              y_label = "CS FDR", x_label = x_label, y_lim = c(0, 1),  # Figure 2/3 vocabulary (2026-11-03)
               hline = fdp_hline)
 }
 
-# Cell type power panel for the supplementary all-shared sweeps (advisor
-# feedback 2026-11-03, MASTER section 9.1). Reads the pre-aggregated
+# Cell type power panel for the supplementary all-shared sweeps (2026-11-03,
+# MASTER section 9.1). Reads the pre-aggregated
 # results/sim_all_shared/celltype_power_by_<x_var>.tsv written by
 # sim/all_shared/score_celltype_power_supp.py (mean +/- 95% CI per method x
 # x_var; all-shared => every cell type causal, power = recovered / k, no-call =

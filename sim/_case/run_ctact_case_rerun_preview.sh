@@ -6,8 +6,6 @@
 #SBATCH --array=1-200
 #SBATCH --partition=main
 #SBATCH --output=/scratch1/%u/case_diagnostic_logs/preview-%x-%A_%a.out
-#SBATCH --mail-type=END,FAIL
-#SBATCH --mail-user=crui@usc.edu
 
 # CASE cell-type activity PREVIEW (docs/sim_case_rerun.md): CASE with the
 # null-SNP V on the cell-type-activity replicates behind the cell-type strips.

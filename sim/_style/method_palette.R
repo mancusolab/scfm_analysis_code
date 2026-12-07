@@ -2,7 +2,7 @@
 # Option A2 canon (see docs/design_system.md).
 # Source this before any plotting script that compares the four methods.
 
-# Method ORDER is chronological (advisor decision 2026-10-09, MASTER §9.2):
+# Method ORDER is chronological (decided 2026-10-09, MASTER §9.2):
 # SuSiE, CAFEH, mvSuSiE, CASE, scFM. Every comparison figure takes its order
 # from these two vectors; never hard-code a method order in a plotting script.
 method_levels <- c("susie", "cafeh", "mv_susie", "scfm")

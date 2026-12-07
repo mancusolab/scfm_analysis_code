@@ -14,7 +14,7 @@
 #
 # A lineage cladogram is drawn to the LEFT of the rows, against the
 # effect-sharing (lower-left) triangle it annotates; row labels sit on the
-# right (advisor feedback 2026-09-16). It is the A-PRIORI annotation tree of the OneK1K cell types
+# right. It is the A-PRIORI annotation tree of the OneK1K cell types
 # (Yazar et al. 2022 Science Fig. 1D; ref/cell_lineage.png), NOT a clustering
 # of the sharing matrix: topology only, no branch lengths, no data enter it.
 #
@@ -193,8 +193,8 @@ grid$hex[is.na(grid$value)] <- NA_FILL
 #   PBMC -> Myeloid  -> DC, Monocyte -> {classical, non-classical}
 #        -> Lymphoid -> B cells -> {plasma, memory B, naive B}
 #                    -> Sub-lymphoid -> NK, T cells -> {CD4, CD8}
-# Advisor feedback 2026-09-16 (user: draw the tree from the lineage
-# annotation, not from the data). `h` is the node's level above the leaves;
+# The tree is drawn from the lineage
+# annotation, not from the data. `h` is the node's level above the leaves;
 # nothing about the sharing matrix enters, so the tree makes no claim about
 # which blocks the DATA join first (that split is unresolved: doc section 8b).
 lineage_tree <- list(label = NA, h = 4, kids = list(
@@ -212,8 +212,8 @@ tree_leaves <- function(n) if (is.character(n)) n else unlist(lapply(n$kids, tre
 stopifnot(identical(tree_leaves(lineage_tree), cts_o))
 
 # The tree hangs off the LEFT edge, i.e. the effect-sharing triangle: lineage
-# annotates the fine-mapped effect sharing, not the expression residual
-# (advisor feedback 2026-09-16). It grows leftwards; row labels move right.
+# annotates the fine-mapped effect sharing, not the expression residual.
+# It grows leftwards; row labels move right.
 TREE_X0 <- 0.5 - 0.15                      # leaves start just left of the tiles
 TREE_HX <- c(0, 1.5, 2.8, 4.1, 4.9)        # x offset of level h = 0..4, tile units
 TREE_CM <- 7.5                             # left margin reserved for the tree

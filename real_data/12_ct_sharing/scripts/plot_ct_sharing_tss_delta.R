@@ -1,6 +1,5 @@
 # Figure 6D (from 2026-09-21) -- effect-sharing correlation by lead-SNP distance
 # to TSS, shown as the closest stratum plus successive cell-wise differences.
-# Advisor feedback 2026-09-21 (docs/meetings/feedback_2026-09-21.md).
 #
 # Three lower-triangle matrices side by side, 10 kb / 50 kb strata (the split
 # used before the 2026-09-16 switch to the jaxQTL 5 kb / 100 kb bins):
@@ -12,7 +11,7 @@
 # the two difference panels are the total fading from < 10 kb, not successive
 # steps. Farther minus nearer, so sharing that fades with distance reads as
 # negative (blue). What changed against the earlier 6D / Stage 12b panels:
-#   * NO upper-right expression residual triangle (advisor: uninformative; it
+#   * NO upper-right expression residual triangle (uninformative; it
 #     is near-invariant across strata). Upper triangle and diagonal are empty.
 #   * the value is printed in every cell (reference ref/heatmap_diff.png).
 #   * the a-priori lineage cladogram of 6D (plot_ct_sharing_heatmap.R) hangs

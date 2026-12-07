@@ -1,5 +1,5 @@
 # Credible-set enrichment by credible-set rank (first / later / all) for
-# scFM / mvSuSiE / SuSiE — advisor's test of 2026-10-06 (are mvSuSiE's extra
+# scFM / mvSuSiE / SuSiE — test of 2026-10-06 (are mvSuSiE's extra
 # credible sets false positives?). Reads cs_rank_OR.tsv from enrich_cs_rank.py:
 # Mantel-Haenszel odds ratio pooled over genes, 95% interval. Forest layout of
 # plot_enrichment_OR.R, one column per stratum. IN_F / OUT overridable.

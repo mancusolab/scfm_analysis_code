@@ -1,5 +1,5 @@
 #! /usr/bin/env python
-"""scFM on one OneK1K gene with prior shrinkage (advisor feedback 2026-09-21, F4 / F5).
+"""scFM on one OneK1K gene with prior shrinkage.
 
 Same config as 01_run_methods/scripts/run_scfm_cs.py (L=10, pcf=0.8 max_diag,
 check_null=0, x64) plus `prior_shrink=s` from the scFM `prior-shrink` worktree

@@ -6,8 +6,6 @@
 #SBATCH --array=1-200
 #SBATCH --partition=main
 #SBATCH --output=/scratch1/%u/locked_rescore_logs/%x-%A_%a.out
-#SBATCH --mail-type=END,FAIL
-#SBATCH --mail-user=crui@usc.edu
 
 # Locked scoring for SuSiE and CAFEH (docs/MASTER.md §9.1, 2026-09-28):
 # SuSiE maximum PIP, CAFEH get_pip(), SuSiE credible-set size per signal.

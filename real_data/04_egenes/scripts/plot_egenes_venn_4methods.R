@@ -1,5 +1,5 @@
 # eGene-overlap Venn diagram — Figure 4 panel A (lettered A since 2026-11-04,
-# was E). Main figure: SuSiE / mvSuSiE / scFM (CASE is supplementary, advisor
+# was E). Main figure: SuSiE / mvSuSiE / scFM (CASE is supplementary since
 # 2026-09-30; CAFEH dropped from real data 2026-07-16, MASTER §1).
 # METHODS=susie,mv_susie,case,scfm renders the 4-method CASE-era draft.
 # EGENE_DIR / OUT_DIR / OUT_NAME / PANEL_LETTER overridable from the environment.

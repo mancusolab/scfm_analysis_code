@@ -61,8 +61,8 @@ pB <- ggplot(cs, aes(x = factor(n_cs, levels = 1:10), y = n_genes, fill = method
   base_theme
 
 # PANEL=A writes panel A alone (eGenes per method; the x-axis names the methods,
-# so no legend) -- the standalone supplementary figure the advisor asked for on
-# 2026-10-18 (meetings/feedback_2026-10-18.md F3). Default: the A + B figure.
+# so no legend) -- the standalone supplementary figure of
+# 2026-10-18. Default: the A + B figure.
 if (Sys.getenv("PANEL", "AB") == "A") {
   out_a <- Sys.getenv("OUT_A", file.path(dirname(OUT), "methods_5methods_egenes.png"))
   # Smaller base font and a 12 cm canvas so "CAFEH" / "mvSuSiE" do not touch.

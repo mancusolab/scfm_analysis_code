@@ -112,7 +112,7 @@ plot_calibration_panel <- function(output_dir, sweep_tag, x_var, x_label) {
   df  <- .load_long(tsv, .acc_cols)
   summary_df <- .summarise_mean_ci(df, x_var, "accuracy")
   plot_metric_panel(summary_df, x_var,
-                    y_label = "CS coverage",   # Figure 2/3 vocabulary (advisor feedback 2026-11-03)
+                    y_label = "CS coverage",   # Figure 2/3 vocabulary (2026-11-03)
                     x_label = x_label,
                     y_lim = c(0, 1))
 }
@@ -124,7 +124,7 @@ plot_fdp_panel <- function(output_dir, sweep_tag, x_var, x_label,
   df  <- .load_long(tsv, .fdp_cols)
   summary_df <- .summarise_mean_ci(df, x_var, "fdp")
   plot_metric_panel(summary_df, x_var,
-                    y_label = "CS FDR",        # Figure 2/3 vocabulary (advisor feedback 2026-11-03)
+                    y_label = "CS FDR",        # Figure 2/3 vocabulary (2026-11-03)
                     x_label = x_label,
                     y_lim = c(0, 1),
                     hline = fdp_hline)

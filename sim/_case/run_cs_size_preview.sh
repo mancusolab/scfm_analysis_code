@@ -6,8 +6,6 @@
 #SBATCH --array=1-200
 #SBATCH --partition=main
 #SBATCH --output=/scratch1/%u/case_diagnostic_logs/preview-%x-%A_%a.out
-#SBATCH --mail-type=END,FAIL
-#SBATCH --mail-user=crui@usc.edu
 
 # Credible-set size per signal, PREVIEW (docs/sim_case_rerun.md). One gene per
 # array task, looping the parameter lines of the sweep selected by TAG

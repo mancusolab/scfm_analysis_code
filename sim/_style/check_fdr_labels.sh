@@ -1,6 +1,6 @@
 #!/bin/bash
 # check_fdr_labels.sh -- enforce MASTER.md §9.2.1: simulation figures say "FDR",
-# never "FDP" (advisor decision, 2026-09-24).
+# never "FDP" (decided 2026-09-24).
 #
 # Scans every figure-producing R script under sim/ (compare_methods_*.R,
 # plot_*.R, and the shared sim/_style/ helpers) for a quoted string literal
@@ -41,7 +41,7 @@ if [ -n "$long_forms" ]; then
 fi
 
 # Supplementary 2 x 2 / 2 x 3 figures use the same vocabulary as the main-figure
-# strips (advisor feedback 2026-11-03): y titles "CS coverage" / "CS FDR", never a
+# strips (2026-11-03): y titles "CS coverage" / "CS FDR", never a
 # bare "Coverage" / "FDR". mixed_effects/base is dropped from the manuscript and
 # hard-codes the old titles; it is excluded, as are the legacy 4-method
 # compare_methods_*_final.R scripts (not manuscript figures).

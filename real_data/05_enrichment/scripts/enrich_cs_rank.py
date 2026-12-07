@@ -1,7 +1,7 @@
 """Credible-set enrichment by credible-set rank — scFM / mvSuSiE / SuSiE
-(advisor, 2026-10-06: "enrichment with only the first CS of scFM and mvSuSiE —
+(test of 2026-10-06: enrichment with only the first CS of scFM and mvSuSiE —
 if similar, the difference comes from a larger number of false-positive CSs for
-mvSuSiE").
+mvSuSiE).
 
 Unit: credible-set VARIANTS, not PIP. Per gene, the variants of a credible set
 are hits and the rest of the locus (all variants in <gene>.bim) is background;

@@ -131,7 +131,7 @@ render_sweep_faceted_with_case <- function(output_dir, base_tag, meta_kind,
     geom_errorbar(aes(ymin = lower, ymax = upper), width = 0.3, position = dodge) +
     facet_wrap(~ causal_type, nrow = 1) +
     fig_scale_color_case() + fig_theme(base_size = base_size) +
-    labs(title = NULL, x = x_label, y = "CS coverage", color = "Method") + ylim(0, 1) +  # Figure 2/3 vocabulary (advisor feedback 2026-11-03)
+    labs(title = NULL, x = x_label, y = "CS coverage", color = "Method") + ylim(0, 1) +  # Figure 2/3 vocabulary (2026-11-03)
     theme(strip.background = element_rect(fill = "grey92", color = NA))
 
   ## --- FDP (flat) ---
@@ -147,7 +147,7 @@ render_sweep_faceted_with_case <- function(output_dir, base_tag, meta_kind,
     geom_errorbar(aes(ymin = lower, ymax = upper), width = 0.3, position = dodge) +
     geom_hline(yintercept = 0.10, linetype = "dashed", color = "grey50") +
     fig_scale_color_case() + fig_theme(base_size = base_size) +
-    labs(title = NULL, x = x_label, y = "CS FDR", color = "Method") + ylim(0, 1)  # Figure 2/3 vocabulary (advisor feedback 2026-11-03)
+    labs(title = NULL, x = x_label, y = "CS FDR", color = "Method") + ylim(0, 1)  # Figure 2/3 vocabulary (2026-11-03)
 
   ## --- supplementary-table export (2026-11-01): hand back the four summary
   ## data frames the panels were drawn from and skip rendering. Used by

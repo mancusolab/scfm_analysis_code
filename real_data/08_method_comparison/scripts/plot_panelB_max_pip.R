@@ -1,4 +1,4 @@
-# Average maximum PIP per eGene — standalone panel (advisor feedback 2026-10-04):
+# Average maximum PIP per eGene — standalone panel (2026-10-04):
 # proposed replacement of Figure 4B "Freq. PIP > 0.9". Figure 4 itself is not
 # touched. Reads max_pip_summary.csv from aggregate_max_pip_per_egene.py.
 # Bar = mean over the method's eGenes of the per-gene maximum PIP; error bar =

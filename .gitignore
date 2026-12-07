@@ -38,5 +38,5 @@ __pycache__/
 .Rproj.user/
 .Rhistory
 
-# Private: advisor meeting notes stay local
+# Local notes stay local
 docs/meetings/

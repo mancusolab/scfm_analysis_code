@@ -16,7 +16,7 @@ What changes is the effect set and its partition:
         close  : [0, CLOSE_MAX)
         medium : [CLOSE_MAX, MEDIUM_MAX]
         far    : (MEDIUM_MAX, inf)
-     Default 5 kb / 100 kb (advisor feedback 2026-09-16): the bins jaxQTL uses
+     Default 5 kb / 100 kb (2026-09-16): the bins jaxQTL uses
      for its distance-to-TSS figure (Fig 4B, supp Table S11), so the two papers
      read on one axis. It puts 64% of effects in the middle bin. The 10 kb /
      50 kb split (near-equal thirds, 1,198 / 1,426 / 1,087; the default until

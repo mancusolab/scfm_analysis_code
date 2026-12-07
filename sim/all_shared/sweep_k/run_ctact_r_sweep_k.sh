@@ -3,8 +3,6 @@
 #SBATCH --mem=10Gb
 #SBATCH --array=1-200
 #SBATCH --partition=main
-#SBATCH --mail-type=END,FAIL
-#SBATCH --mail-user=crui@usc.edu
 
 # Cell-type-activity (Power panel) -- R leg (mvSuSiE LFSR / CASE per-CT-CS
 # activity) for the all-shared sweep_k main figure. Reads the X/Y persisted by

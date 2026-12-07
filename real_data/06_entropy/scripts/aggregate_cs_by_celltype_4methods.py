@@ -1,6 +1,6 @@
 """Per-cell-type fine-mapped-effect counts for scFM / mvSuSiE / SuSiE / CASE
 over a gene universe: the 4-way consensus eGenes (2026-09-30, default) or,
-since 2026-10-04 (advisor feedback), the union of the four methods' eGene
+since 2026-10-04, the union of the four methods' eGene
 lists (output/egenes_union_4methods.txt, tag `union`).
 
 Successor to aggregate_susie_cs_by_celltype.py (scFM-eGene universe, SuSiE

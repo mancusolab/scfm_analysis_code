@@ -1,4 +1,4 @@
-"""Average maximum PIP per eGene, per method (advisor feedback 2026-10-04:
+"""Average maximum PIP per eGene, per method (2026-10-04:
 proposed replacement of Figure 4B "Freq. PIP > 0.9"; standalone for now).
 
 Per eGene, the maximum PIP over every SNP of every credible set of the gene

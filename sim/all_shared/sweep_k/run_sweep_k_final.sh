@@ -3,8 +3,6 @@
 #SBATCH --mem=6Gb
 #SBATCH --array=1-200
 #SBATCH --partition=conti
-#SBATCH --mail-type=END,FAIL
-#SBATCH --mail-user=crui@usc.edu
 
 source /home1/crui/anaconda3/etc/profile.d/conda.sh
 conda activate scfm_new
