@@ -10,21 +10,22 @@
 
 # SuSiE (susieR, refine = TRUE, one fit per cell type) on all OneK1K genes,
 # writing stacked + per-cell-type credible sets and per-SNP PIPs from the same
-# fit; real-data PIP across cell types = maximum (user decisions 2026-11-09,
-# docs/real_data_stage01_unified_rerun.md).
-# Output: 01_run_methods/output/susie_unified/  (new directory; the legacy
-# genotype/<gene>/ files are not touched). 10 genes per task, skip-if-exists.
-# Memory copied from run_susie_refine_rerun_2026_04.sh; --time set from the
-# smoke test of 2026-11-09 (8 genes in 3.6 min, 10-15 s per gene).
+# fit; real-data PIP across cell types = maximum
+# (docs/real_data_stage01_unified_rerun.md).
+# Inputs: corrected expression residuals, 00_preprocessing/output/inputs_corrected/
+# (docs/real_data_resid_fix_rerun.md).
+# Output: 01_run_methods/output/susie/. 10 genes per task, skip-if-exists.
+# About 10-15 s per gene.
 #
 # Full:   sbatch submit_susie_unified.sh
 # Smoke:  sbatch --partition=debug --time=1:00:00 --array=1 submit_susie_unified.sh <gene_list>
 
 set -euo pipefail
 ROOT=/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data
-OUT_DIR=$ROOT/01_run_methods/output/susie_unified
-GENE_LIST=${1:-$ROOT/01_run_methods/output/scfm_shrink_all/genes_all.txt}   # 9,644 ENSG dirs (7 lack genotype files)
-GENO_DIR=/project2/nmancuso_8/users/crui/scfm_analysis/real_data/genotype
+OUT_DIR=$ROOT/01_run_methods/output/susie
+export SCFM_INPUT_ROOT=${SCFM_INPUT_ROOT:-$ROOT/00_preprocessing/output/inputs_corrected}
+GENE_LIST=${1:-$ROOT/00_preprocessing/output/genes_all.txt}   # 9,644 ENSG dirs (7 lack genotype files)
+GENO_DIR=$SCFM_INPUT_ROOT
 SCRIPT=$ROOT/01_run_methods/scripts/run_susie_unified.R
 [ -s "$GENE_LIST" ] || { echo "missing $GENE_LIST"; exit 1; }
 mkdir -p "$OUT_DIR"
