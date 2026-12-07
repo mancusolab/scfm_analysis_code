@@ -4,9 +4,9 @@ at least one non-empty credible set.
 Per-gene CS file paths (methods: scFM / mvSuSiE / SuSiE / CASE; CAFEH dropped
 2026-07-16, CASE added 2026-09-29 -- see MASTER.md §1 change-of-plan blocks):
 
-  scfm    : 01_run_methods/output/scfm_unified/<ID>.check_null.cs.tsv        (with header)
-  mvsusie : <genotype>/<ID>/<ID>.mvsusie.rerun_2026_04.res.cs.pip.r.tsv      (no header)
-  susie   : 01_run_methods/output/susie_unified/<ID>.susie.res.cs.pip.tsv    (no header)
+  scfm    : 01_run_methods/output/scfm/<ID>.check_null.cs.tsv        (with header)
+  mvsusie : 01_run_methods/output/mvsusie/<ID>.mvsusie.res.cs.pip.tsv (no header)
+  susie   : 01_run_methods/output/susie/<ID>.susie.res.cs.pip.tsv    (no header)
   case    : 01_run_methods/output/case/<ID>.case.res.cs.pip.tsv              (no header)
 
 Outputs four lists in <out_dir>/egenes_<method>.txt and the 4-method
@@ -20,16 +20,17 @@ GENOTYPE_DIR = "/project2/nmancuso_8/users/crui/scfm_analysis/real_data/genotype
 # All overridable from the environment for side-by-side runs (prior-shrinkage
 # exploration 2026-09-21; CASE draft 2026-09-29). Default SCFM_CS_DIR is the
 # all-gene pcf-free s = 0 rerun (the purged /scratch1 trackA dir's replacement).
-SCFM_CS_DIR  = os.environ.get("SCFM_CS_DIR", "/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data/01_run_methods/output/scfm_unified")
+SCFM_CS_DIR  = os.environ.get("SCFM_CS_DIR", "/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data/01_run_methods/output/scfm")
 # SuSiE: unified rerun of 2026-11-09 (one susieR fit per gene writes stacked
 # and per-cell-type credible sets and PIPs; docs/real_data_stage01_unified_rerun.md).
-SUSIE_DIR    = os.environ.get("SUSIE_DIR", "/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data/01_run_methods/output/susie_unified")
+SUSIE_DIR    = os.environ.get("SUSIE_DIR", "/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data/01_run_methods/output/susie")
+MVSUSIE_DIR  = os.environ.get("MVSUSIE_DIR", "/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data/01_run_methods/output/mvsusie")
 CASE_DIR     = os.environ.get("CASE_DIR", "/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data/01_run_methods/output/case")
 OUT_DIR      = os.environ.get("OUT_DIR", "/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data/04_egenes/output")
 
 METHODS = {
     "scfm":    {"path": f"{SCFM_CS_DIR}/{{gene}}.check_null.cs.tsv",                                "skip_header": True},
-    "mvsusie": {"path": f"{GENOTYPE_DIR}/{{gene}}/{{gene}}.mvsusie.rerun_2026_04.res.cs.pip.r.tsv", "skip_header": False},
+    "mvsusie": {"path": f"{MVSUSIE_DIR}/{{gene}}.mvsusie.res.cs.pip.tsv", "skip_header": False},
     "susie":   {"path": f"{SUSIE_DIR}/{{gene}}.susie.res.cs.pip.tsv","skip_header": False},
     "case":    {"path": f"{CASE_DIR}/{{gene}}.case.res.cs.pip.tsv",                                   "skip_header": False},
 }
@@ -75,6 +76,13 @@ def main():
     with open(out_path, "w") as fh:
         fh.write("\n".join(consensus) + "\n")
     print(f"  4-method ∩  {len(consensus):>5d}  →  {out_path}")
+
+    # eGenes of all three methods of Figure 4 (enrichment gene list, panel D)
+    three = sorted(egene_sets["susie"] & egene_sets["mvsusie"] & egene_sets["scfm"])
+    out_path = os.path.join(OUT_DIR, "common_egenes_3methods.tsv")
+    with open(out_path, "w") as fh:
+        fh.write("\n".join(three) + "\n")
+    print(f"  SuSiE ∩ mvSuSiE ∩ scFM  {len(three):>5d}  →  {out_path}")
 
 
 if __name__ == "__main__":

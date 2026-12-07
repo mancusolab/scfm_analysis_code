@@ -36,15 +36,16 @@ GENOTYPE_DIR    = "/project2/nmancuso_8/users/crui/scfm_analysis/real_data/genot
 # 2026-09-30, docs/real_data_stage01_case.md).
 # SuSiE per-SNP PIP: `pip_all` of the unified rerun = maximum PIP across cell
 # types (user decision 2026-11-09).
-SCFM_PIP_DIR    = os.environ.get("SCFM_PIP_DIR", "/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data/01_run_methods/output/scfm_unified")
-SUSIE_DIR       = os.environ.get("SUSIE_DIR", "/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data/01_run_methods/output/susie_unified")
+SCFM_PIP_DIR    = os.environ.get("SCFM_PIP_DIR", "/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data/01_run_methods/output/scfm")
+SUSIE_DIR       = os.environ.get("SUSIE_DIR", "/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data/01_run_methods/output/susie")
+MVSUSIE_DIR     = os.environ.get("MVSUSIE_DIR", "/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data/01_run_methods/output/mvsusie")
 CASE_DIR        = os.environ.get("CASE_DIR", "/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data/01_run_methods/output/case")
 ANNO_DIR        = "/project2/nmancuso_8/users/crui/scfm_analysis/real_data/data/LDSC/baseline_annotation"
 DROP_ANNOS      = {"CTCF_Hoffman"}  # different genome build
 
 PIP_PATHS = {
     "scfm":    f"{SCFM_PIP_DIR}/{{gene}}.scfm.checknull.pip.all.tsv",
-    "mvsusie": f"{GENOTYPE_DIR}/{{gene}}/{{gene}}.mvsusie.rerun_2026_04.pip.all.tsv",
+    "mvsusie": f"{MVSUSIE_DIR}/{{gene}}.mvsusie.pip.all.tsv",
     "susie":   f"{SUSIE_DIR}/{{gene}}.susie.pip.all.tsv",
     "case":    f"{CASE_DIR}/{{gene}}.case.pip.all.tsv",
 }

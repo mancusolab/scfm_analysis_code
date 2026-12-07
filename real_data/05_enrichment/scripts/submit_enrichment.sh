@@ -2,7 +2,7 @@
 #SBATCH --account=nmancuso_8
 #SBATCH --time=4:00:00
 #SBATCH --mem=8Gb
-#SBATCH --array=1-260
+#SBATCH --array=1-270%100
 #SBATCH --partition=main
 #SBATCH --job-name=enrich_4methods
 #SBATCH --output=/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data/05_enrichment/logs/enrich_%a.out
@@ -19,13 +19,13 @@ ROOT=/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data/05_enrichment
 # for side-by-side drafts; defaults = canonical. CASE draft 2026-09-29:
 #   GENE_LIST=04_egenes/output/with_case/common_egenes_4methods_case.tsv
 #   OUT_DIR=05_enrichment/output/with_case/per_gene
-GENE_LIST=${GENE_LIST:-/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data/04_egenes/output/common_egenes_all_4methods_pruned_postfix.tsv}
+GENE_LIST=${GENE_LIST:-/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data/04_egenes/output/common_egenes_3methods.tsv}
 OUT_DIR=${OUT_DIR:-$ROOT/output/per_gene}
 mkdir -p "$OUT_DIR"
 SCRIPT=$ROOT/scripts/enrich_per_gene.py
 TOTAL=$(wc -l < "$GENE_LIST")
 
-# 10 genes per array task → 260 tasks cover up to 2600 genes (tasks past TOTAL exit at once)
+# 10 genes per array task → 270 tasks cover up to 2700 genes (tasks past TOTAL exit at once)
 start=$(( 1 + 10 * (NR - 1) ))
 stop=$(( start + 9 ))
 

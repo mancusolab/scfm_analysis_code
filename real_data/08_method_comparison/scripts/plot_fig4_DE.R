@@ -1,20 +1,23 @@
 # Figure 4 D / E in one row at the full journal width (Cell Press 17.4 cm):
-#   D = number of fine-mapped effects per cell type, SuSiE / mvSuSiE / scFM
+#   D = functional-annotation enrichment odds ratio, SuSiE / mvSuSiE / scFM
+#       (forest plot, annotations on the y axis; meta_analyze.py output; the
+#       three least-enriched of the 17 annotations are not drawn, see DROP_ANNO)
+#   E = number of fine-mapped effects per cell type, SuSiE / mvSuSiE / scFM
 #       (universe = the 3,139 scFM eGenes for all three methods). mvSuSiE added
 #       2026-11-05 (user): one count = one (credible set, cell type) pair at
 #       per-set lfsr <= 0.01, read from the per-gene table behind the five-method
 #       supplementary panel and summed over the scFM eGenes.
-#   E = functional-annotation enrichment odds ratio, SuSiE / mvSuSiE / scFM
-#       (forest plot, annotations on the y axis; meta_analyze.py output; the
-#       three least-enriched of the 17 annotations are not drawn, see DROP_ANNO)
+# Panel order set 2026-12-03 (user): enrichment left (D), effect counts right (E).
 # Method order and colours from sim/_style/method_palette.R (chronological);
-# in E the three estimates per annotation read top to bottom in that order.
+# in D the three estimates per annotation read top to bottom in that order.
 # ONE method legend for the row, centred under D and E (user, 2026-11-04): the
 # three plotted methods as colour keys; it also serves panels A-C, which carry
 # no legend of their own.
 # Rendered natively at 17.4 cm, so every font size below is the printed size.
 # SCFM_TSV / SUSIE_TSV / PER_GENE_TSV / SCFM_EGENES / ENRICH_TSV / OUT_DIR /
 # OUT_NAME / CT_LABELS (short | full) overridable from the environment.
+# plot_fig4.R sources this file with FIG4_PANELS_ONLY set: the panels and the
+# legend are built and nothing is written.
 
 suppressPackageStartupMessages({
   library(ggplot2)
@@ -89,7 +92,7 @@ d_df <- d_df %>%
   mutate(method    = factor(method, levels = d_methods),
          cell_type = factor(ct_full[cell_type], levels = ct_full[CT_ORDER]))
 
-panel_d <- ggplot(d_df, aes(x = cell_type, y = n_effects, fill = method)) +
+panel_effects <- ggplot(d_df, aes(x = cell_type, y = n_effects, fill = method)) +
   geom_col(width = 0.82, colour = "black", linewidth = 0.15,
            position = position_dodge(width = 0.86)) +
   # Counts written vertically: a 4-digit label is wider than a bar at this size.
@@ -145,7 +148,7 @@ e_df <- e_df %>%
          anno   = factor(anno_full[anno], levels = anno_full[anno_order]))
 
 dodge <- position_dodge(width = 0.72)
-panel_e <- ggplot(e_df, aes(x = meta_or, y = anno, colour = method,
+panel_enrich <- ggplot(e_df, aes(x = meta_or, y = anno, colour = method,
                             # dodge fills bottom-up: reversed group puts SuSiE on top
                             group = factor(method, levels = rev(e_methods)))) +
   geom_vline(xintercept = 1, linetype = "dashed", colour = "grey50", linewidth = 0.3) +
@@ -154,14 +157,14 @@ panel_e <- ggplot(e_df, aes(x = meta_or, y = anno, colour = method,
   geom_point(size = 1.0, position = dodge) +
   scale_colour_manual(values = case_colors[e_methods], labels = case_labels[e_methods]) +
   scale_x_log10(breaks = c(1, 3, 10, 30)) +
-  # Two lines: on one line the title is wider than E's plot area at equal panel widths.
+  # Two lines: on one line the title is wider than the forest plot's area at equal panel widths.
   labs(x = "Odds ratio\n(95% confidence interval)", y = NULL) +
   base_theme +
   theme(legend.position = "none",
-        plot.margin = margin(t = 16, r = 8, b = 2, l = 10))
+        plot.margin = margin(t = 16, r = 8, b = 2, l = 16))
 
 # ---- Shared legend: the three plotted methods, colour keys ---------------------
-# Built from a dummy plot (D is bars, E is points; cowplot, not patchwork).
+# Built from a dummy plot (bars and points; cowplot, not patchwork).
 legend_plot <- ggplot(data.frame(method = factor(e_methods, levels = e_methods), y = 1),
                       aes(x = method, y = y, fill = method)) +
   geom_col(colour = "black", linewidth = 0.15) +
@@ -177,11 +180,12 @@ legend_plot <- ggplot(data.frame(method = factor(e_methods, levels = e_methods),
         legend.margin     = margin(0, 0, 0, 0))
 method_legend <- get_plot_component(legend_plot, "guide-box-bottom")
 
+if (!exists("FIG4_PANELS_ONLY")) {
 # align / axis: D and E share the same plot-area top and bottom, so their
 # x axes are on one horizontal line.
-# D holds three bars per cell type: equal widths keep its vertical count labels
-# (6 pt) clear of one another.
-panels <- plot_grid(panel_d, panel_e, nrow = 1, rel_widths = c(1, 1),
+# The effects panel holds three bars per cell type: equal widths keep its
+# vertical count labels (6 pt) clear of one another.
+panels <- plot_grid(panel_enrich, panel_effects, nrow = 1, rel_widths = c(1, 1),
                     align = "h", axis = "tb",
                     labels = c("D", "E"),
                     label_size = 10, label_fontface = "bold",
@@ -192,3 +196,4 @@ OUT <- file.path(OUT_DIR, OUT_NAME)
 ggsave(OUT, combined, width = 17.4, height = 9.6, units = "cm", dpi = 600, bg = "white")
 cat("Wrote", OUT, "\n")
 print(tidyr::pivot_wider(d_df, names_from = method, values_from = n_effects))
+}

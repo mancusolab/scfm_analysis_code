@@ -60,4 +60,10 @@ SUSIE_TSV=$DRAFT/06_entropy/susie_cs_count_by_celltype.tsv \
   SCFM_EGENES=$DRAFT/04_egenes/egenes_scfm.txt \
   ENRICH_TSV=$DRAFT/05_enrichment/meta_enrichment_by_method_anno.tsv OUT_DIR=$FIG \
   Rscript "$RD/08_method_comparison/scripts/plot_fig4_DE.R"
+EGENE_DIR=$DRAFT/04_egenes IN_DIR=$DRAFT/08_method_comparison \
+  SUSIE_TSV=$DRAFT/06_entropy/susie_cs_count_by_celltype.tsv \
+  PER_GENE_TSV=$DRAFT/06_entropy/cs_per_gene_by_celltype_4methods_scfm_egenes.tsv \
+  SCFM_EGENES=$DRAFT/04_egenes/egenes_scfm.txt \
+  ENRICH_TSV=$DRAFT/05_enrichment/meta_enrichment_by_method_anno.tsv OUT_DIR=$FIG \
+  Rscript "$RD/08_method_comparison/scripts/plot_fig4.R"
 ls -la "$FIG"/*.png

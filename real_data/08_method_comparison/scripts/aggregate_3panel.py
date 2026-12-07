@@ -15,16 +15,16 @@ Panels:
 
 Per-method CS file formats and PIP/CSIndex columns (0-indexed):
 
-  scfm    : scfm_unified/<gene>.check_null.cs.tsv
+  scfm    : scfm/<gene>.check_null.cs.tsv
             HEADER: gene_id, SNPIndex, alpha, c_alpha, CSIndex, pip_all, pip_cs
             csi_col=4, pip_col=5
-  mvsusie : <genotype>/<gene>/<gene>.mvsusie.rerun_2026_04.res.cs.pip.r.tsv
+  mvsusie : 01_run_methods/output/mvsusie/<gene>.mvsusie.res.cs.pip.tsv
             NO HEADER: gene, L_index, SNPIndex, pip
             csi_col=1, pip_col=3
   case    : 01_run_methods/output/case/<gene>.case.res.cs.pip.tsv   (added 2026-09-29)
             NO HEADER: gene, signal_index, SNPIndex, pip_max
             csi_col=1, pip_col=3   (one CS = distinct SNPs of one merged signal)
-  susie   : susie_unified/<gene>.susie.res.cs.pip.tsv
+  susie   : susie/<gene>.susie.res.cs.pip.tsv
             NO HEADER: gene, CSIndex, SNPIndex, alpha, NA, pip_all, pip_cs
             (pip_all = maximum PIP across cell types, user decision 2026-11-09)
             csi_col=1, pip_col=5
@@ -42,16 +42,17 @@ import os
 GENOTYPE_DIR = "/project2/nmancuso_8/users/crui/scfm_analysis/real_data/genotype"
 # SCFM_CS_DIR / OUT_DIR overridable from the environment for side-by-side runs
 # (prior-shrinkage exploration 2026-09-21); defaults = canonical.
-SCFM_CS_DIR  = os.environ.get("SCFM_CS_DIR", "/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data/01_run_methods/output/scfm_unified")
+SCFM_CS_DIR  = os.environ.get("SCFM_CS_DIR", "/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data/01_run_methods/output/scfm")
 # SuSiE: unified rerun of 2026-11-09 (one susieR fit per gene writes stacked
 # and per-cell-type credible sets and PIPs; docs/real_data_stage01_unified_rerun.md).
-SUSIE_DIR    = os.environ.get("SUSIE_DIR", "/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data/01_run_methods/output/susie_unified")
+SUSIE_DIR    = os.environ.get("SUSIE_DIR", "/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data/01_run_methods/output/susie")
+MVSUSIE_DIR  = os.environ.get("MVSUSIE_DIR", "/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data/01_run_methods/output/mvsusie")
 CASE_DIR     = os.environ.get("CASE_DIR", "/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data/01_run_methods/output/case")
 OUT_DIR      = os.environ.get("OUT_DIR", "/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data/08_method_comparison/output")
 
 METHODS = [
     ("scfm",    f"{SCFM_CS_DIR}/{{gene}}.check_null.cs.tsv",                                True,  4, 5),
-    ("mvsusie", f"{GENOTYPE_DIR}/{{gene}}/{{gene}}.mvsusie.rerun_2026_04.res.cs.pip.r.tsv", False, 1, 3),
+    ("mvsusie", f"{MVSUSIE_DIR}/{{gene}}.mvsusie.res.cs.pip.tsv", False, 1, 3),
     ("susie",   f"{SUSIE_DIR}/{{gene}}.susie.res.cs.pip.tsv", False, 1, 5),
     ("case",    f"{CASE_DIR}/{{gene}}.case.res.cs.pip.tsv",                                    False, 1, 3),
 ]
