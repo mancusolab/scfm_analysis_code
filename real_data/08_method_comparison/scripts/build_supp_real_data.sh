@@ -15,7 +15,7 @@
 #   S17 sign concordance of shared effects per cell type pair
 #   S18 mvSuSiE credible sets by sharing class
 #   S19 upset plots, SuSiE signals and mvSuSiE credible sets
-#   S20 scFM effects by sharing class, cell-type-specific effects per cell type
+#   S20 cell-type-specific scFM effects per cell type
 #   S22 sharing pattern between the first two effects of an eGene
 #   S23 PTPN2: scFM p_i and mvSuSiE lfsr per cell type
 # S21 (enrichment by sharing class) needs per-gene enrichment for the scFM

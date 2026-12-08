@@ -28,7 +28,7 @@ the five-method figures also need the CAFEH and CASE fits
 | S17 | `S17.ct_sign_concordance_moon.png` | Sign concordance of shared effects per cell type pair |
 | S18 | `S18.ct_sharing_class_mvsusie.png` | mvSuSiE credible sets by sharing class |
 | S19 | `S19.upset_celltype_susie_mvsusie.png` | Upset plots, SuSiE and mvSuSiE |
-| S20 | `S20.characterizing_CT_sharing.png` | scFM effects by sharing class and per cell type |
+| S20 | `S20.characterizing_CT_sharing.png` | Cell-type-specific scFM effects per cell type |
 | S21 | `S21.enrichment_OR_scfm_by_sharing_class.png` | scFM enrichment by sharing class |
 | S22 | `S22.effect_pair_sharing_percent.png` | Sharing pattern between effects of the same eGene |
 | S23 | `S23.ptpn2_active_celltypes_panelC.png` | PTPN2: active cell types, scFM and mvSuSiE |
