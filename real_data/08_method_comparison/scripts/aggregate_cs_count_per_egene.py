@@ -6,7 +6,7 @@ denominator), so by construction every gene has ≥1 CS.
 
 Sources:
   scfm    : scfm_nopcf_all/s0/<ID>.check_null.cs.tsv  (header; CSIndex col)
-  mvsusie : <genotype>/<ID>/<ID>.mvsusie.rerun_2026_04.res.cs.pip.r.tsv  (no header; CS col 2 = "L1", ...)
+  mvsusie : 01_run_methods/output/mvsusie/<ID>.mvsusie.res.cs.pip.tsv  (no header; CS col 2 = "L1", ...)
   case    : 01_run_methods/output/case/<ID>.case.res.cs.pip.tsv  (no header; CS col 2 = merged signal id)
             CASE has no cap on the number of effects, so n_cs can exceed MAX_NCS;
             those genes are dropped from the 1..10 bins and counted in the log.
@@ -23,7 +23,8 @@ import pandas as pd
 # side-by-side runs (prior-shrinkage exploration 2026-09-21); defaults = canonical.
 EGENE_DIR    = os.environ.get("EGENE_DIR", "/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data/04_egenes/output")
 GENOTYPE_DIR = "/project2/nmancuso_8/users/crui/scfm_analysis/real_data/genotype"
-SCFM_CS_DIR  = os.environ.get("SCFM_CS_DIR", "/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data/01_run_methods/output/scfm_nopcf_all/s0")
+SCFM_CS_DIR  = os.environ.get("SCFM_CS_DIR", "/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data/01_run_methods/output/scfm")
+MVSUSIE_DIR  = os.environ.get("MVSUSIE_DIR", "/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data/01_run_methods/output/mvsusie")
 CASE_DIR     = os.environ.get("CASE_DIR", "/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data/01_run_methods/output/case")
 OUT_DIR      = os.environ.get("OUT_DIR", "/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data/08_method_comparison/output")
 OUT_CSV      = f"{OUT_DIR}/cs_count_per_egene_summary.csv"
@@ -56,7 +57,7 @@ def count_scfm(gene):
 
 
 def count_mvsusie(gene):
-    f = f"{GENOTYPE_DIR}/{gene}/{gene}.mvsusie.rerun_2026_04.res.cs.pip.r.tsv"
+    f = f"{MVSUSIE_DIR}/{gene}.mvsusie.res.cs.pip.tsv"
     if not os.path.exists(f) or os.path.getsize(f) == 0:
         return 0
     # 4 cols, no header: gene, CS, SNPIndex, PIP

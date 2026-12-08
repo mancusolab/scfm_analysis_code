@@ -1,7 +1,8 @@
 # Supplementary figure: scFM credible-set variants by SIGNED distance to the
 # transcription start site (50 bins of 20 kb, -500 kb to +500 kb).
-# Standalone version of panel B of plot_2panel_OR_TSS_scfm_signed.R (the July
-# "4b" draft), redrawn on the unified 2026-11 scFM run so it matches Figure 5B.
+# Standalone version of panel B of plot_2panel_OR_TSS_scfm_signed.R.
+# Input: all_cs_pip_with_tss_distance_permethod.tsv
+# (aggregate_tss_distance_cs_permethod.py), scFM rows.
 # Binning is the same as summarize_tss_bins_cs_scfm_signed.py: scFM
 # credible-set member variants, no PIP threshold, fraction over the variants
 # inside the window.
@@ -14,10 +15,10 @@ suppressPackageStartupMessages(library(ggplot2))
 ROOT <- "/project2/nmancuso_8/users/crui/scfm_analysis_v2"
 source(file.path(ROOT, "sim/_style/method_palette.R"))
 
-DRAFT   <- file.path(ROOT, "real_data/08_method_comparison/output/unified_2026_11")
-IN_TSV  <- Sys.getenv("IN_TSV",  file.path(DRAFT, "06_tss_distance/all_cs_pip_with_tss_distance_permethod.tsv"))
-OUT_CSV <- Sys.getenv("OUT_CSV", file.path(DRAFT, "06_tss_distance/tss_distance_bins50_summary_scfm_signed.csv"))
-OUT     <- Sys.getenv("OUT",     file.path(DRAFT, "figures/scfm_tss_distance_signed.png"))
+STAGE   <- file.path(ROOT, "real_data/06_tss_distance/output")
+IN_TSV  <- Sys.getenv("IN_TSV",  file.path(STAGE, "all_cs_pip_with_tss_distance_permethod.tsv"))
+OUT_CSV <- Sys.getenv("OUT_CSV", file.path(STAGE, "tss_distance_bins50_summary_scfm_signed.csv"))
+OUT     <- Sys.getenv("OUT",     file.path(STAGE, "scfm_tss_distance_signed.png"))
 
 NBINS <- 50; LO_KB <- -500; HI_KB <- 500
 

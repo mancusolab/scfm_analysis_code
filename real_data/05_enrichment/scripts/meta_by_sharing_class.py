@@ -1,9 +1,8 @@
 """scFM enrichment stratified by the sharing class of the gene's fine-mapped
-effects, on the 3,139 scFM eGenes (exploratory; user, 2026-11-11; gene set
-changed from the 2,553 Figure 4E genes to the scFM eGenes 2026-11-14).
+effects, on the scFM eGenes (04_egenes/output/egenes_scfm.txt).
 
 Sharing class is a property of a credible set (Stage 06 rule, written per set
-by the unified rerun: <gene>.active_cell_types.tsv, column sharing_class =
+by the scFM fit: <gene>.active_cell_types.tsv, column sharing_class =
 shared / partial / CTS), while the enrichment regression is per gene (scFM
 pip_all over all variants of the locus ~ annotation membership). A gene whose
 credible sets fall into more than one class has no single class, so those
@@ -17,10 +16,12 @@ three classes (mixed genes still excluded); class = ALL_LABEL is every gene
 of the per-gene table.
 
 Usage: python meta_by_sharing_class.py
-Env:   MASTER   per-gene scFM enrichment table (default: 3,139 scFM eGenes =
-                scFM rows of unified_2026_11/05_enrichment/all_genes_enrichment_master.tsv
-                + output/sharing_class_scfm_egenes/per_gene_extras/)
-       SCFM_DIR unified scFM output dir
+Env:   MASTER   per-gene scFM enrichment table of the scFM eGenes (default:
+                output/sharing_class/all_genes_enrichment_scfm_egenes.tsv = scFM
+                rows of output/all_genes_enrichment_master.tsv + the per-gene
+                files of output/sharing_class/per_gene_extras/, stacked by
+                08_method_comparison/scripts/build_supp_enrichment_sharing_class.sh)
+       SCFM_DIR scFM output dir
        OUT_DIR  default 05_enrichment/output/sharing_class
        ALL_LABEL name of the row pooling every gene of MASTER (default all_scfm_egenes)
 Outputs: <OUT_DIR>/gene_sharing_class.tsv     gene, n_cs, n_classes, sharing_class
@@ -33,8 +34,8 @@ import pandas as pd
 
 RD = "/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data"
 MASTER = os.environ.get(
-    "MASTER", f"{RD}/05_enrichment/output/sharing_class/all_genes_enrichment_scfm_3139.tsv")
-SCFM_DIR = os.environ.get("SCFM_DIR", f"{RD}/01_run_methods/output/scfm_unified")
+    "MASTER", f"{RD}/05_enrichment/output/sharing_class/all_genes_enrichment_scfm_egenes.tsv")
+SCFM_DIR = os.environ.get("SCFM_DIR", f"{RD}/01_run_methods/output/scfm")
 OUT_DIR = os.environ.get("OUT_DIR", f"{RD}/05_enrichment/output/sharing_class")
 CLASSES = ["shared", "partial", "CTS"]
 ALL_LABEL = os.environ.get("ALL_LABEL", "all_scfm_egenes")

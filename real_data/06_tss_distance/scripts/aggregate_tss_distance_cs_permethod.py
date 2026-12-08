@@ -5,15 +5,18 @@ Within-method fractions are the right denominator: restricting to the
 consensus throws away each method's unique discoveries.
 
 Sources (per gene), keyed by method-specific eGene list:
-  scfm    : <v2>/01_run_methods/output/scfm_unified/{gene}.check_null.cs.tsv
+  scfm    : <v2>/01_run_methods/output/scfm/{gene}.check_null.cs.tsv
             (header: gene_id SNPIndex alpha c_alpha CSIndex pip_all pip_cs)
-            eGene list: 04_egenes/output/egenes_scfm.txt           (3139)
-  mvsusie : <legacy>/genotype/{gene}/{gene}.mvsusie.rerun_2026_04.res.cs.pip.r.tsv
-            eGene list: 04_egenes/output/egenes_mvsusie.txt        (3248)
-  cafeh   : <legacy>/genotype/{gene}/{gene}.cafeh.rerun_2026_04.res.cs.pip.tsv
-            eGene list: 04_egenes/output/egenes_cafeh.txt          (3500)
-  susie   : <v2>/01_run_methods/output/susie_unified/{gene}.susie.res.cs.pip.tsv
+            eGene list: 04_egenes/output/egenes_scfm.txt
+  mvsusie : <v2>/01_run_methods/output/mvsusie/{gene}.mvsusie.res.cs.pip.tsv
+            (no header: gene CS SNPIndex PIP; SNPIndex is 1-based)
+            eGene list: 04_egenes/output/egenes_mvsusie.txt
+  cafeh   : <v2>/01_run_methods/output/cafeh/{gene}.cafeh.cs.tsv
+            (header: gene CSIndex SNPIndex pip purity)
+            eGene list: 04_egenes/output/egenes_cafeh.txt (skipped when absent)
+  susie   : <v2>/01_run_methods/output/susie/{gene}.susie.res.cs.pip.tsv
             eGene list: 04_egenes/output/egenes_susie.txt
+SNPIndex is written 0-based in the output for every method.
 
 Output: <root>/output/all_cs_pip_with_tss_distance_permethod.tsv
         columns: gene method CS SNPIndex SNPID chrom pos strand
@@ -25,26 +28,32 @@ import re
 import pandas as pd
 import numpy as np
 
-# 2026-11-10: scFM and SuSiE read from the unified rerun of 2026-11-09
-# (docs/real_data_stage01_unified_rerun.md); the scFM file has a header and its
-# own column order. EGENES_DIR / SCFM_CS_DIR / SUSIE_DIR / OUT_FILE overridable
-# from the environment; a method whose eGene list is absent is skipped.
+# Fits on the corrected expression residuals (docs/real_data_resid_fix_rerun.md).
+# EGENES_DIR / SCFM_CS_DIR / SUSIE_DIR / MVSUSIE_DIR / CAFEH_DIR / OUT_FILE
+# overridable from the environment; a method whose eGene list is absent is skipped.
 ROOT       = "/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data/06_tss_distance"
 EGENES_DIR = os.environ.get("EGENES_DIR", "/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data/04_egenes/output")
 GENE_INFO  = "/project2/nmancuso_8/users/crui/scfm_analysis/real_data/data/gene_info_grch37_genecode_with_strand.tsv"
-SCFM_CS    = os.environ.get("SCFM_CS_DIR", "/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data/01_run_methods/output/scfm_unified")
-SUSIE_DIR  = os.environ.get("SUSIE_DIR", "/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data/01_run_methods/output/susie_unified")
+SCFM_CS    = os.environ.get("SCFM_CS_DIR", "/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data/01_run_methods/output/scfm")
+SUSIE_DIR  = os.environ.get("SUSIE_DIR", "/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data/01_run_methods/output/susie")
+MVSUSIE_DIR = os.environ.get("MVSUSIE_DIR", "/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data/01_run_methods/output/mvsusie")
+CAFEH_DIR  = os.environ.get("CAFEH_DIR", "/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data/01_run_methods/output/cafeh")
 GENO_DIR   = "/project2/nmancuso_8/users/crui/scfm_analysis/real_data/genotype"
 OUT_FILE   = os.environ.get("OUT_FILE", f"{ROOT}/output/all_cs_pip_with_tss_distance_permethod.tsv")
 
 # (cs_path_template, has_header, cs_col, snp_col, pip_col, egene_list_path)
+# GENO_DIR is read for the .bim files only (genotype inputs).
 METHOD_CONFIG = {
     "scfm":    (f"{SCFM_CS}/{{gene}}.check_null.cs.tsv",                                   True,  4, 1, 5, f"{EGENES_DIR}/egenes_scfm.txt"),
-    "mvsusie": (f"{GENO_DIR}/{{gene}}/{{gene}}.mvsusie.rerun_2026_04.res.cs.pip.r.tsv",    False, 1, 2, 3, f"{EGENES_DIR}/egenes_mvsusie.txt"),
-    "cafeh":   (f"{GENO_DIR}/{{gene}}/{{gene}}.cafeh.rerun_2026_04.res.cs.pip.tsv",        False, 1, 2, 3, f"{EGENES_DIR}/egenes_cafeh.txt"),
+    "mvsusie": (f"{MVSUSIE_DIR}/{{gene}}.mvsusie.res.cs.pip.tsv",                          False, 1, 2, 3, f"{EGENES_DIR}/egenes_mvsusie.txt"),
+    "cafeh":   (f"{CAFEH_DIR}/{{gene}}.cafeh.cs.tsv",                                      True,  1, 2, 3, f"{EGENES_DIR}/egenes_cafeh.txt"),
     "susie":   (f"{SUSIE_DIR}/{{gene}}.susie.res.cs.pip.tsv",                              False, 1, 2, 5, f"{EGENES_DIR}/egenes_susie.txt"),
 }
 METHOD_CONFIG = {m: c for m, c in METHOD_CONFIG.items() if os.path.exists(c[-1])}
+SNP_INDEX_BASE = {"mvsusie": 1}   # index of the first SNP in the method's file; 0 otherwise
+for _p in (SCFM_CS, SUSIE_DIR, MVSUSIE_DIR, CAFEH_DIR):
+    if "_archive" in _p or _p.startswith(GENO_DIR):
+        raise SystemExit(f"result folder not allowed: {_p}")
 
 SNPID_RE = re.compile(r"^chr([0-9XYM]+)_(\d+)_[ACGT]+_[ACGT]+_b37$")
 
@@ -137,7 +146,7 @@ def main():
                 if len(df) == 0:
                     continue
                 cs_idx   = df.iloc[:, cs_col].astype(str).str.replace("L", "", regex=False)
-                snp_idxs = pd.to_numeric(df.iloc[:, snp_col]).astype(int).to_numpy()
+                snp_idxs = pd.to_numeric(df.iloc[:, snp_col]).astype(int).to_numpy() - SNP_INDEX_BASE.get(method, 0)
                 pips     = pd.to_numeric(df.iloc[:, pip_col]).astype(float).to_numpy()
 
                 ok = (snp_idxs >= 0) & (snp_idxs < len(snpids))

@@ -25,7 +25,12 @@ dir.create(dirname(OUT), showWarnings = FALSE, recursive = TRUE)
 
 normalize_method <- function(x) ifelse(x == "mvsusie", "mv_susie", x)
 df <- read.csv(IN_CSV, stringsAsFactors = FALSE)
-panel_methods <- c("scfm", "mv_susie", "case")
+# METHODS (env, comma-separated) picks the series; the supplementary figure
+# uses "scfm,mv_susie".
+panel_methods <- strsplit(Sys.getenv("METHODS", "scfm,mv_susie,case"), ",")[[1]]
+stopifnot(all(panel_methods %in% names(method_colors)))
+# Display order is chronological (case_levels in method_palette.R).
+panel_methods <- case_levels[case_levels %in% panel_methods]
 df$method <- factor(normalize_method(df$method), levels = panel_methods)
 df <- df[!is.na(df$method), ]
 

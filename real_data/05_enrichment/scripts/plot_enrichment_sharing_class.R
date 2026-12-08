@@ -1,5 +1,5 @@
-# Supplementary Figure S17: scFM enrichment stratified by sharing class (user,
-# 2026-11-11). Forest plot in the style of panel E (plot_fig4_DE.R): annotation
+# Supplementary Figure S21: scFM enrichment stratified by sharing class.
+# Forest plot in the style of panel E (plot_fig4_DE.R): annotation
 # on the y axis, one estimate per sharing class (shared / partially shared /
 # cell type specific; colours of Figure 6A, plot_upset_celltype.R), read top to
 # bottom in that order. Genes with credible sets in more than one class are not
@@ -34,7 +34,7 @@ anno_full <- c(
   UTR_5_UCSC               = "5′ UTR (UCSC)"
 )
 classes <- c("shared", "partial", "CTS")
-class_col <- c(shared = "#4ECDC4", partial = "#F4A261", CTS = "#FF6B6B")
+class_col <- c(shared = "#D89090", partial = "#F4A261", CTS = "#5F89B1")
 
 d <- read.delim(IN_TSV, stringsAsFactors = FALSE)
 stopifnot(all(d$anno %in% names(anno_full)))
