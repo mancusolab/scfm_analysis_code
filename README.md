@@ -16,7 +16,8 @@ results/                 Aggregated TSVs per analysis
 Script headers cite files under `docs/` (for example `docs/MASTER.md`). These
 are internal design notes and are not part of this repository.
 
-## Reproducing the main figures
+## Reproducing the figures
 
 The scripts and run order for each main figure are in
-[`figures/main/README.md`](figures/main/README.md).
+[`figures/main/README.md`](figures/main/README.md); those for the supplementary
+figures are in [`figures/supp/README.md`](figures/supp/README.md).
