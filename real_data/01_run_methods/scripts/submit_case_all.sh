@@ -8,11 +8,12 @@
 #SBATCH --job-name=case_real
 #SBATCH --output=/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data/01_run_methods/logs/case_real.%A_%a.out
 
-# CASE on ALL OneK1K genes (docs/real_data_stage01_case.md; decision 2026-09-29:
-# CASE joins the real-data comparison as the fourth method). Summary statistics
+# CASE on ALL OneK1K genes (docs/real_data_stage01_case.md). Summary statistics
 # are built per gene inside run_case_real.r from the residualized matrices, so
 # nothing is precomputed. 10 genes per task, skip-if-meta-exists. Seed = line
-# number of the gene in GENE_LIST. Forked from submit_scfm_nopcf_all.sh.
+# number of the gene in GENE_LIST.
+# Inputs: corrected expression residuals, 00_preprocessing/output/inputs_corrected/
+# (docs/real_data_resid_fix_rerun.md). Output: 01_run_methods/output/case/.
 #
 # Usage:  sbatch submit_case_all.sh
 # Smoke:  GENE_LIST=<2-gene list> sbatch --partition=debug --time=0:59:00 --array=1 submit_case_all.sh
@@ -20,8 +21,8 @@
 set -euo pipefail
 ROOT=/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data
 OUT_DIR=${OUT_DIR:-$ROOT/01_run_methods/output/case}
-GENE_LIST=${GENE_LIST:-$ROOT/01_run_methods/output/scfm_shrink_all/genes_all.txt}   # 9,644 ENSG dirs (7 lack genotype files)
-GENO_DIR=/project2/nmancuso_8/users/crui/scfm_analysis/real_data/genotype
+GENE_LIST=${GENE_LIST:-$ROOT/00_preprocessing/output/genes_all.txt}   # 9,644 ENSG dirs (7 lack genotype files)
+GENO_DIR=${SCFM_INPUT_ROOT:-$ROOT/00_preprocessing/output/inputs_corrected}
 SCRIPT=$ROOT/01_run_methods/scripts/run_case_real.r
 [ -s "$GENE_LIST" ] || { echo "missing $GENE_LIST"; exit 1; }
 mkdir -p "$OUT_DIR"
