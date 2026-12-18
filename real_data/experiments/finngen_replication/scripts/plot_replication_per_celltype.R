@@ -20,7 +20,7 @@ ROOT    <- file.path(V2_ROOT, "real_data", "experiments", "finngen_replication",
 IN_TSV  <- file.path(ROOT, paste0(tag, "_replication_by_celltype.tsv"))
 OUT_PNG <- file.path(ROOT, paste0(tag, "_replication_per_celltype.png"))
 
-# OneK1K cell type palette (real_data/06_entropy/scripts/plot_upset_celltype.R).
+# OneK1K cell type palette (real_data/04_entropy/scripts/plot_upset_celltype.R).
 ct_colors <- c(
   T4     = "#8B4789",
   T8     = "#4682B4",

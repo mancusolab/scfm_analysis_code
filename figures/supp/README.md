@@ -155,23 +155,23 @@ in `figures/illustrations/`.
 ## Figures S13 to S20, S22 and S23
 
 One job draws these figures:
-`real_data/08_method_comparison/scripts/build_supp_real_data.sh`. It needs the
+`real_data/06_method_comparison/scripts/build_supp_real_data.sh`. It needs the
 Figure 4 tables (Figure 4, step 4) and the Figure 5 refit (Figure 5, step 1),
 and writes a copy of every figure to `output/real_data/supp/` under its S
 number. Scripts are in `real_data/`.
 
 | Figure | Scripts |
 |---|---|
-| S13 | `08_method_comparison/scripts/plot_panelD_cs_count.R` with `METHODS=scfm,mv_susie` |
-| S14 | `06_tss_distance/scripts/aggregate_tss_distance_cs_permethod.py`, `summarize_tss_bins_cs_permethod.py`, `plot_scfm_tss_signed_standalone.R` |
-| S15 | `08_method_comparison/scripts/aggregate_5methods_egenes_cscount.py`, `plot_5methods_egenes_cscount.R` |
-| S16 | `06_entropy/scripts/aggregate_cs_by_celltype_4methods.py`, `restrict_cs_by_celltype_to_own_egenes.py`, `plot_cs_per_celltype_4methods.R` |
-| S17 | `12_ct_sharing/scripts/aggregate_ct_sign_concordance.py`, `plot_ct_sign_concordance_moon.R` |
-| S18 | `06_entropy/scripts/build_membership_susie_mvsusie.py`, `plot_sharing_class_methods.R` |
-| S19 | `06_entropy/scripts/build_membership_susie_mvsusie.py`, `plot_upset_celltype_methods.R` |
-| S20 | `06_entropy/scripts/plot_characterizing_ct_sharing.R` |
-| S22 | `06_entropy/scripts/classify_effect_pair_sharing.py`, `plot_effect_pair_sharing.R` |
-| S23 | `10_case_studies/PTPN2/scripts/crop_celltype_icons.py`, `plot_ptpn2_active_celltypes.py` |
+| S13 | `06_method_comparison/scripts/plot_panelD_cs_count.R` with `METHODS=scfm,mv_susie` |
+| S14 | `05_tss_distance/scripts/aggregate_tss_distance_cs_permethod.py`, `summarize_tss_bins_cs_permethod.py`, `plot_scfm_tss_signed_standalone.R` |
+| S15 | `06_method_comparison/scripts/aggregate_5methods_egenes_cscount.py`, `plot_5methods_egenes_cscount.R` |
+| S16 | `04_entropy/scripts/aggregate_cs_by_celltype_4methods.py`, `restrict_cs_by_celltype_to_own_egenes.py`, `plot_cs_per_celltype_4methods.R` |
+| S17 | `08_ct_sharing/scripts/aggregate_ct_sign_concordance.py`, `plot_ct_sign_concordance_moon.R` |
+| S18 | `04_entropy/scripts/build_membership_susie_mvsusie.py`, `plot_sharing_class_methods.R` |
+| S19 | `04_entropy/scripts/build_membership_susie_mvsusie.py`, `plot_upset_celltype_methods.R` |
+| S20 | `04_entropy/scripts/plot_characterizing_ct_sharing.R` |
+| S22 | `04_entropy/scripts/classify_effect_pair_sharing.py`, `plot_effect_pair_sharing.R` |
+| S23 | `07_case_studies/PTPN2/scripts/crop_celltype_icons.py`, `plot_ptpn2_active_celltypes.py` |
 
 ## Figure S21
 
@@ -179,5 +179,5 @@ Scripts are in `real_data/`.
 
 | Step | Script | Purpose |
 |---|---|---|
-| 1 | `05_enrichment/scripts/submit_enrichment.sh` with `GENE_LIST` and `OUT_DIR` set as in the header of step 2 | Enrichment per gene for the scFM eGenes outside the Figure 4 gene list |
-| 2 | `08_method_comparison/scripts/build_supp_enrichment_sharing_class.sh` | Stack the per-gene tables, run `meta_by_sharing_class.py` and `plot_enrichment_sharing_class.R`: `05_enrichment/output/sharing_class/enrichment_OR_scfm_by_sharing_class.png` |
+| 1 | `03_enrichment/scripts/submit_enrichment.sh` with `GENE_LIST` and `OUT_DIR` set as in the header of step 2 | Enrichment per gene for the scFM eGenes outside the Figure 4 gene list |
+| 2 | `06_method_comparison/scripts/build_supp_enrichment_sharing_class.sh` | Stack the per-gene tables, run `meta_by_sharing_class.py` and `plot_enrichment_sharing_class.R`: `03_enrichment/output/sharing_class/enrichment_OR_scfm_by_sharing_class.png` |

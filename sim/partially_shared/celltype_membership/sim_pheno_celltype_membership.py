@@ -10,7 +10,7 @@
 #   - Forces `prior_covar_filter=None` so every effect's `V_l` survives intact
 #     (`pcf=0.8 max_diag` overwrites filtered V_l with a placeholder, which
 #     would corrupt the leading eigenvector). Same divergence rationale as
-#     `real_data/06_entropy/scripts/run_scfm_entropy.py`.
+#     `real_data/04_entropy/scripts/run_scfm_entropy.py`.
 #   - For each effect l, eigendecompose `V_l = result.prior.var_b[l]`, take
 #     the top eigenvector u_1, compute squared loadings p_i, binarize with
 #     `m_i = 1 iff p_i >= 1/(2k)`, and record `n_active_CT = sum(m_i)`.

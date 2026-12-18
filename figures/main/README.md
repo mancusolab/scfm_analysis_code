@@ -62,15 +62,15 @@ Scripts are in `real_data/`.
 
 | Step | Script | Writes |
 |---|---|---|
-| 1 | `05_enrichment/scripts/submit_enrichment.sh` | Enrichment per gene (panel D) |
+| 1 | `03_enrichment/scripts/submit_enrichment.sh` | Enrichment per gene (panel D) |
 | 2 | `experiments/finngen_replication/scripts/download_finngen_l1_nominal.sh`, `submit_harmonise.sh`, `submit_replication.sh` (see `plan.md`) | `experiments/finngen_replication/output/replication/` (panel F) |
-| 3 | `06_entropy/scripts/aggregate_entropy.py`, `compute_membership.py` | `06_entropy/output/effect_celltype_membership.tsv` (panel E) |
-| 4 | `08_method_comparison/scripts/build_fig45_unified_draft.sh` | eGene calls, panel tables, then `plot_fig4.R` → `08_method_comparison/output/unified_2026_11/figures/methods_fig4_combined.png` |
+| 3 | `04_entropy/scripts/aggregate_entropy.py`, `compute_membership.py` | `04_entropy/output/effect_celltype_membership.tsv` (panel E) |
+| 4 | `06_method_comparison/scripts/build_fig45_unified_draft.sh` | eGene calls, panel tables, then `plot_fig4.R` → `06_method_comparison/output/unified_2026_11/figures/methods_fig4_combined.png` |
 
 ## Figure 5
 
-Scripts are in `real_data/12_ct_sharing/scripts/`. `<dir>` is
-`real_data/12_ct_sharing/output/stratified_10k50k`.
+Scripts are in `real_data/08_ct_sharing/scripts/`. `<dir>` is
+`real_data/08_ct_sharing/output/stratified_10k50k`.
 
 | Step | Script | Writes |
 |---|---|---|
@@ -85,7 +85,7 @@ Scripts are in `real_data/12_ct_sharing/scripts/`. `<dir>` is
 
 ## Figure 6
 
-Scripts are in `real_data/06_entropy/scripts/`.
+Scripts are in `real_data/04_entropy/scripts/`.
 
 | Step | Script | Writes |
 |---|---|---|
@@ -95,7 +95,7 @@ Scripts are in `real_data/06_entropy/scripts/`.
 
 ## Figure 8
 
-Scripts are in `real_data/10_case_studies/PTPN2/scripts/`.
+Scripts are in `real_data/07_case_studies/PTPN2/scripts/`.
 
 | Step | Script | Writes |
 |---|---|---|

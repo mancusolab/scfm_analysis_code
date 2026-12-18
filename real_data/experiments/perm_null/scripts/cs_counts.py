@@ -18,7 +18,7 @@ import pandas as pd
 
 V2 = "/project2/nmancuso_8/users/crui/scfm_analysis_v2"
 sys.path.insert(0, f"{V2}/sim/_case")
-sys.path.insert(0, f"{V2}/real_data/08_method_comparison/scripts")
+sys.path.insert(0, f"{V2}/real_data/06_method_comparison/scripts")
 from score_cs_size_per_signal import group_signals              # noqa: E402
 from aggregate_cs_count_per_egene import _distinct_snpset_count  # noqa: E402
 

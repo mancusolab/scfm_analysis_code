@@ -26,7 +26,7 @@ suppressMessages({
 #
 # Outputs, in <outdir>/ (SNPIndex is 0-based, as in the scFM / *.pip.all files):
 #   <ID>.case.res.cs.pip.tsv  no header: gene, CSIndex (signal), SNPIndex, pip_max
-#                             -> the 4-column layout the Stage 04 / 08 readers
+#                             -> the 4-column layout the Stage 02 / 06 readers
 #                                already use for mvSuSiE (csi_col 1, pip_col 3)
 #   <ID>.case.pip.all.tsv     SNPIndex, SNPID, pip_all (max over cell types)
 #   <ID>.case.pip_mat.tsv     SNPIndex, SNPID, <one column per cell type>

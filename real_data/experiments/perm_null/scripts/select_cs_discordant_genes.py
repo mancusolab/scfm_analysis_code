@@ -19,8 +19,8 @@ from cs_counts import susie_signal_count
 
 RD = "/project2/nmancuso_8/users/crui/scfm_analysis_v2/real_data"
 GENOTYPE_DIR = "/project2/nmancuso_8/users/crui/scfm_analysis/real_data/genotype"
-UNIVERSE = f"{RD}/08_method_comparison/output/with_case/04_egenes/common_egenes_4methods_case.tsv"
-COUNTS = f"{RD}/08_method_comparison/output/with_case/08_method_comparison/cs_count_per_egene.tsv"
+UNIVERSE = f"{RD}/06_method_comparison/output/with_case/02_egenes/common_egenes_4methods_case.tsv"
+COUNTS = f"{RD}/06_method_comparison/output/with_case/06_method_comparison/cs_count_per_egene.tsv"
 out_dir = sys.argv[1] if len(sys.argv) > 1 else f"{RD}/experiments/perm_null/geno_perm"
 METHODS = ["n_scfm", "n_mvsusie", "n_susie_signal", "n_case"]
 

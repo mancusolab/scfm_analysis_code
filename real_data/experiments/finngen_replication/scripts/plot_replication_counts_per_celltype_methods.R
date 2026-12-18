@@ -10,7 +10,7 @@
 # Rendered at print size for the Cell Press full-page width (MASTER 9.2.2):
 # 17.4 x 10.5 cm, base_size 10 (axis titles 10 pt, ticks, legend and counts
 # 7-8 pt).
-# real_data/08_method_comparison/scripts/plot_fig4.R sources this file with
+# real_data/06_method_comparison/scripts/plot_fig4.R sources this file with
 # FIG4_PANELS_ONLY set and takes the plot `p` as Figure 4 F (counts at 6 pt and written vertically, wider bars);
 # nothing is written in that case.
 # Input : output/replication/{susie,mvsusie,scfm}_replication_by_celltype.tsv

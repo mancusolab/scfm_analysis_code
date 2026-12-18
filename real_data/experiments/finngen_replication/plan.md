@@ -175,7 +175,7 @@ Scripts: `scripts/replication_per_celltype.py --method SuSiE|mvSuSiE|scFM`,
   (solid) and not replicated (light) with the count printed in each segment;
   y axis free per panel.
   Since 2026-12-03 this is panel F of main Figure 4
-  (`real_data/08_method_comparison/scripts/plot_fig4.R` sources the script;
+  (`real_data/06_method_comparison/scripts/plot_fig4.R` sources the script;
   `figures/main/4.methods_comparison.png`).
 
 ## Open decisions

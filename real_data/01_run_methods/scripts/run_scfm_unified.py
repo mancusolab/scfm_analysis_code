@@ -3,7 +3,7 @@
 Design doc: docs/real_data_stage01_unified_rerun.md. Replaces, once promoted,
   01_run_methods/output/scfm_nopcf_all/s0/   (credible sets, 2026-09-21)
   01_run_methods/output/scfm_pip_all/        (per-SNP PIP, retired pcf = 0.8)
-  06_entropy/output/per_gene/                (loadings, 2026-04/05)
+  04_entropy/output/per_gene/                (loadings, 2026-04/05)
 
 Fit (identical call to the 2026-09-21 run, run_scfm_shrink.py --shrink 0 --pcf none):
   finemap(Y, X, L=10, prior_covar_filter=None, check_null_threshold=0, prior_shrink=0)
@@ -20,7 +20,7 @@ Outputs in <out_dir>/:
       pip_L10 = the same product over all 10 effects (carries null-effect mass;
                 kept so the choice of effect set needs no rerun).
   <gene>.entropy.tsv                     long, one row per effect x cell type
-      schema of 06_entropy/output/per_gene/ without the retired kept_at_0.8.
+      schema of 04_entropy/output/per_gene/ without the retired kept_at_0.8.
   <gene>.active_cell_types.tsv           one row per credible set
       gene CSIndex top_pip_snp top_pip k m_<CT> x 9 n_active_CT
       dominant_celltype sharing_class active_cell_types
@@ -120,7 +120,7 @@ pd.DataFrame({"SNPIndex": np.arange(p), "SNPID": snpids,
               "pip_all": pip_cs_effects, "pip_L10": pip_L10}
              ).to_csv(paths["scfm.checknull.pip.all.tsv"], sep="\t", index=False)
 
-# ---- loadings (schema of 06_entropy/scripts/run_scfm_entropy.py) ----
+# ---- loadings (schema of 04_entropy/scripts/run_scfm_entropy.py) ----
 logL_full = float(expected_loglikelihood(Y, X, res.post, res.prior))
 delta_logL = []
 for l in range(L):
